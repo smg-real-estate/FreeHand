@@ -466,7 +466,7 @@ vertex = [
 requires-dist = [
     { name = "anthropic", specifier = ">=1.13,<2" },
     { name = "google-auth", extras = ["requests"], marker = "extra == 'vertex'", specifier = ">=2,<3" },
-    { name = "microsoft-copilot-sdk", marker = "python_full_version >= '3.11' and extra == 'copilot'", specifier = "==2.0.6" },
+    { name = "microsoft-copilot-sdk", marker = "python_full_version >= '3.11' and extra == 'copilot'", specifier = "==2.0.14" },
     { name = "prompt-toolkit", specifier = ">=3.0.43" },
     { name = "pyflakes", marker = "extra == 'dev'", specifier = ">=3" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8" },
@@ -905,7 +905,7 @@ wheels = [
 
 [[package]]
 name = "microsoft-copilot-sdk"
-version = "2.0.6"
+version = "2.0.14"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx" },
@@ -913,7 +913,7 @@ dependencies = [
     { name = "python-dateutil" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/30/68/bfebdc16e6866ab4dcfb3ef896e0586fdc170ca66e5a2b4e503c14ff4686/microsoft_copilot_sdk-2.0.6-py3-none-any.whl", hash = "sha256:ca9b6fcdd34a65c03f5ba4d50b8375607243e4822f89fa781c726ca40992483f", size = 1332139, upload-time = "2026-12-02T13:03:18.772Z" },
+    { url = "https://files.pythonhosted.org/packages/63/c4/6186f4613cca6df7dad1a0fa6b6de7493ed54539254d30a34d6912edec17/microsoft_copilot_sdk-2.0.14-py3-none-any.whl", hash = "sha256:e6541e2be14174a789a82987f47606bc2db3d87fabadd39432fd630e8d6b2af9", size = 1433214, upload-time = "2026-12-15T13:12:34.614Z" },
 ]
 
 [[package]]
