@@ -1147,6 +1147,9 @@ def anthropic_client(api_key: str, base_url: str, max_retries: int = 0, timeout:
     if vertex:
         return anthropic.AnthropicVertex(access_token=api_key, project_id=vertex["project"],
                                          region=vertex["location"], **{**kwargs, "base_url": vertex["root"]})
+    if urllib.parse.urlsplit(base_url).hostname != "api.anthropic.com":
+        # Compatible endpoints expect the legacy header, not SDK 2.x bearer auth.
+        kwargs["default_headers"] = {"X-Api-Key": api_key, "Authorization": anthropic.omit}
     return anthropic.Anthropic(api_key=api_key, **kwargs)
 
 
