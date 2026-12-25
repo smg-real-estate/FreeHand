@@ -17,7 +17,7 @@
     "test:updates": "node ../tests/desktop_updates.js && node ../tests/desktop_release_updates.js"
   },
   "devDependencies": {
-    "electron": "45.7.0",
+    "electron": "45.8.2",
     "electron-builder": "26.18.0",
     "js-yaml": "4.3.3"
   },
@@ -82,6 +82,7 @@
   },
   "author": "Microsoft Corporation",
   "overrides": {
+    "semver@>=7 <7.8.6": "^7.8.6",
     "minimatch@>=7 <11.0.1": "^11.0.10",
     "tar@<=8.0.1": "^8.0.5"
   },
