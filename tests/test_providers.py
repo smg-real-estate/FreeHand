@@ -30,6 +30,7 @@ def test_anthropic_loop_sends_the_documented_request_and_keeps_thinking_verbatim
     assert srv.paths[0].startswith("/v1/messages")
     hdr = srv.headers[0]
     assert hdr["x-api-key"] == "sk-ant-test"
+    assert "authorization" not in hdr
     assert "anthropic-beta" not in hdr                                     # no block_binding, no server-side fallback
     body = srv.requests[0]
     assert body["model"] == "claude-opus-5-5" and body["max_tokens"] == 128000 and body["stream"] is True

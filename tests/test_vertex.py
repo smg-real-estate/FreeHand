@@ -189,7 +189,7 @@ def test_claude_on_vertex_goes_through_the_sdks_vertex_client_with_the_model_in_
     assert meta(h)["finish_summary"] == "claude on vertex ok"
     assert srv.paths[0].startswith(ROOT + "/publishers/anthropic/models/claude-opus-5-5:")
     assert srv.headers[0]["authorization"] == "Bearer google-token" and "x-api-key" not in srv.headers[0]
-    assert srv.requests[0]["anthropic_version"] == "vertex-2023-10-16" and "model" not in srv.requests[0]
+    assert srv.requests[0]["anthropic_version"] == "2026-10-21" and "model" not in srv.requests[0]
 
 
 def test_the_page_offers_vertex_without_a_key_and_its_connections_are_named_for_it(google_home):
