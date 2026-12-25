@@ -82,7 +82,7 @@ def test_desktop_build_node_requirement_matches_the_toolchain_and_docs():
     assert package["engines"]["node"] == ">=22.12.0"
     for workflow in ("ci.yml", "desktop-release.yml"):
         source = (WORKFLOWS / workflow).read_text()
-        assert re.search(r"node-version: [\"']22[\"']", source)
+        assert re.search(r"node-version: [\"']26[\"']", source)
         assert not re.search(r"node-version: [\"']20[\"']", source)
     for name in ("README.md", "README.zh-CN.md", "desktop/README.md"):
         source = (ROOT / name).read_text()
