@@ -1147,7 +1147,9 @@ def anthropic_client(api_key: str, base_url: str, max_retries: int = 0, timeout:
     if vertex:
         return anthropic.AnthropicVertex(access_token=api_key, project_id=vertex["project"],
                                          region=vertex["location"], **{**kwargs, "base_url": vertex["root"]})
-    return anthropic.Anthropic(api_key=api_key, **kwargs)
+    # SDK v2 sends API keys as bearer tokens. Keep the existing Messages API key header.
+    return anthropic.Anthropic(api_key=api_key,
+                               default_headers={"Authorization": anthropic.Omit(), "x-api-key": api_key}, **kwargs)
 
 
 class Anthropic:
@@ -1421,12 +1423,15 @@ class Anthropic:
         if not token:
             raise HTTPStatusError(401, json.dumps({"error": {"type": "authentication_error", "message":
                                                              f"set {agent.cfg.get('api_key_env') or self.api_key_env}"}}))
+        google = agent.cfg.get("auth") == "google"
         client = anthropic_client(token, str(agent.cfg.get("api_base") or self.api_base),
-                                  timeout=response_timeout(agent), google=agent.cfg.get("auth") == "google")
+                                  timeout=response_timeout(agent), google=google)
         params = self.params(agent)
         points = self.cache_points(agent.request_ends, params["messages"])
         agent.sending(params, "messages", points)  # the SDK's own serialization may differ from json.dumps(params)
         wire = {**params, "messages": mark_cache_points(params["messages"], points)} if points else params
+        if google:
+            wire = {**wire, "extra_body": {"anthropic_version": "vertex-2023-10-16"}}
         try:
             with _SocketTracker(agent) as tracker:
                 _hook_httpx_sockets(client, tracker)
