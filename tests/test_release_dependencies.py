@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.mark.parametrize("version,allowed", [
-    ("1.12.0", False), ("1.13.0", True), ("1.99.0", True), ("2.0.0", False), ("2.16.0", False),
+    ("1.99.0", False), ("2.24.0", False), ("2.25.0", True), ("2.99.0", True), ("3.0.0", False),
 ])
 def test_anthropic_dependency_preserves_the_supported_api_key_contract(version, allowed):
     source = (ROOT / "pyproject.toml").read_text()
